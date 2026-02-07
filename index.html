@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Rose Day — Annu ❤️</title>
+  <style>
+    :root{ --bg1:#ff9a9e; --bg2:#fecfef; --accent:#ff4b5c; }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:#fff}
+
+    /* page background */
+    body{
+      background: radial-gradient(circle at 10% 20%, rgba(255,210,220,0.6) 0%, transparent 20%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+
+    /* card */
+    .card{
+      width:560px;max-width:95vw;
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 18px 60px rgba(183,66,88,0.18), inset 0 1px 0 rgba(255,255,255,0.6);
+      padding:40px 36px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      z-index:10;
+      transition:transform .45s cubic-bezier(.2,.9,.25,1);
+    }
+
+    @media (max-width:600px){
+      .card{padding:28px 20px}
+      h1{font-size:26px}
+      h2{font-size:16px}
+      .message{font-size:15px}
+      .rose span{font-size:60px}
+    }
+
+    /* corners */
+    .corner{position:absolute;font-size:24px;opacity:.95;z-index:12}
+    .corner.tl{top:12px;left:14px}
+    .corner.tr{top:12px;right:14px}
+    .corner.bl{bottom:12px;left:14px}
+    .corner.br{bottom:12px;right:14px}
+
+    /* improved rose */
+    .rose{
+      position:relative;
+      width:120px;height:90px;margin:6px auto 12px;cursor:pointer;
+      transition:transform .6s cubic-bezier(.22,.8,.28,1);
+      animation:roseFloat 5s ease-in-out infinite;
+      z-index:11;
+    }
+    .rose span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:72px;transition:transform .6s cubic-bezier(.22,.8,.28,1),opacity .5s ease}
+    .rose .bunch span{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+
+    /* bouquet spread positions */
+    .rose:hover .single,.rose.active .single{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+    .rose:hover .bunch span,.rose.active .bunch span{opacity:1}
+    .rose:hover .bunch span:nth-child(1),.rose.active .bunch span:nth-child(1){transform:translate(-50%,-50%) translate(-34px,-8px) rotate(-18deg)}
+    .rose:hover .bunch span:nth-child(2),.rose.active .bunch span:nth-child(2){transform:translate(-50%,-50%) translate(-8px,-24px) rotate(-8deg)}
+    .rose:hover .bunch span:nth-child(3),.rose.active .bunch span:nth-child(3){transform:translate(-50%,-50%) translate(8px,-24px) rotate(8deg)}
+    .rose:hover .bunch span:nth-child(4),.rose.active .bunch span:nth-child(4){transform:translate(-50%,-50%) translate(34px,-8px) rotate(18deg)}
+
+    .rose:hover,.rose.active{transform:scale(1.06)}
+    /* pause float while hovered/active */
+    .rose:hover, .rose.active{animation-play-state:paused}
+
+    /* headings + message pop */
+    h1{margin:6px 0 0;font-size:32px;color:#b33148;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+    h2{margin-top:6px;font-weight:400;color:#555;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+    .message{margin-top:20px;font-size:17px;line-height:1.6;color:#333;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+    .card.active h1{transform:scale(1.04)}
+    .card.active h2{transform:scale(1.03)}
+    .card.active .message{transform:scale(1.015)}
+
+    .divider{width:80px;height:3px;background:var(--accent);margin:20px auto;border-radius:2px}
+    .footer{margin-top:28px;font-style:italic;color:#777}
+
+    /* floating flowers (subtle, behind card) */
+    .flower{position:fixed;bottom:-60px;font-size:28px;animation:floatUp linear infinite;opacity:.85;pointer-events:none;z-index:2}
+    @keyframes floatUp{from{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+    @keyframes roseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+95%{transform:scaleY(0.985)}}
+
+    /* small heart pop on rose click */
+    .heart{position:absolute;pointer-events:none;font-size:18px;opacity:0;transform:translateY(0) scale(.8);transition:all .6s cubic-bezier(.2,.9,.25,1)}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="corner tl">🌸</div>
+
+
+    <div class="corner tr">💖</div>
+    <div class="corner bl">🌷</div>
+    <div class="corner br">🦋</div>
+
+    <div class="rose" title="For you, Annu" role="button" aria-pressed="false">
+      <span class="single">🌹</span>
+      <span class="bunch">
+        <span>🌹</span>
+        <span>🌹</span>
+        <span>🌹</span>
+        <span>🌹</span>
+      </span>
+    </div>
+
+    <h1>Happy Rose Day</h1>
+    <h2>To Annu ❤️</h2>
+
+    <div class="divider"></div>
+
+    <div class="message">
+      Happy Rose Day, my love.<br><br>
+      Just like a rose, you bring beauty, warmth,
+      and happiness into my life.<br><br>
+      May your days always be filled with smiles,
+      love, and everything your heart desires.
+    </div>
+
+    <div class="footer">Forever yours 💖</div>
+  </div>
+
+  <script>
+    // Floating flowers: fewer and behind card for elegance
+    const flowers = ['🌹','🌸','🌺','💐','🌷'];
+    function createFlower(){
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+      flower.style.left = (10 + Math.random()*80) + 'vw';
+      flower.style.animationDuration = (8 + Math.random()*8) + 's';
+      flower.style.fontSize = (18 + Math.random()*26) + 'px';
+      document.body.appendChild(flower);
+      setTimeout(()=> flower.remove(), 14000);
+    }
+    // slower and lighter
+    setInterval(createFlower, 1600);
+
+    const rose = document.querySelector('.rose');
+    const card = document.querySelector('.card');
+
+
+    // hearts when clicked
+    function spawnHeart(x,y){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '💖';
+      document.body.appendChild(h);
+      h.style.left = x - 10 + 'px';
+      h.style.top = y - 10 + 'px';
+      requestAnimationFrame(()=>{ h.style.opacity = 1; h.style.transform = 'translateY(-24px) scale(1)'; });
+      setTimeout(()=>{ h.style.opacity = 0; h.style.transform = 'translateY(-48px) scale(0.9)'; }, 500);
+      setTimeout(()=> h.remove(), 1200);
+    }
+
+    // toggle bouquet + subtle dog reaction
+    rose.addEventListener('click', (e)=>{
+      const isActive = rose.classList.toggle('active');
+      card.classList.toggle('active');
+
+      rose.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      spawnHeart(e.clientX, e.clientY);
+    });
+
+    // small accessibility: enable keyboard activation
+    rose.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); rose.click(); } });
+
+    // on first gesture, ensure animations/audio permitted (future-proof)
+    window.addEventListener('pointerdown', ()=>{ document.body.classList.add('user-gestured'); }, {once:true});
+  </script>
+</body>
+</html>
